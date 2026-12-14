@@ -1,5 +1,5 @@
 import math
-from typing import Union
+from typing import cast
 
 import pandas as pd
 import statsmodels.api as sm
@@ -8,8 +8,8 @@ from .utils import check_inputs
 
 
 def cod(
-    estimate: Union[list[int], list[float], pd.Series],
-    sale_price: Union[list[int], list[float], pd.Series],
+    estimate: list[int] | list[float] | pd.Series,
+    sale_price: list[int] | list[float] | pd.Series,
 ) -> float:
     """
     COD is the average absolute percent deviation from the median ratio.
@@ -65,8 +65,8 @@ def cod(
 
 
 def prd(
-    estimate: Union[list[int], list[float], pd.Series],
-    sale_price: Union[list[int], list[float], pd.Series],
+    estimate: list[int] | list[float] | pd.Series,
+    sale_price: list[int] | list[float] | pd.Series,
 ) -> float:
     """
     PRD is the mean ratio divided by the mean ratio weighted by sale
@@ -118,8 +118,8 @@ def prd(
 
 
 def _calculate_prb(
-    estimate: Union[list[int], list[float], pd.Series],
-    sale_price: Union[list[int], list[float], pd.Series],
+    estimate: list[int] | list[float] | pd.Series,
+    sale_price: list[int] | list[float] | pd.Series,
 ) -> sm.regression.linear_model.RegressionResultsWrapper:
     """
     Helper function to calculate PRB, since the same code gets re-used for
@@ -132,8 +132,11 @@ def _calculate_prb(
     median_ratio: float = ratio.median()
 
     lhs: pd.Series = (ratio - median_ratio) / median_ratio
-    rhs: pd.Series = ((estimate / median_ratio) + sale_price).apply(
-        lambda x: math.log2(x / 2)
+    rhs = cast(
+        "pd.Series",
+        ((estimate / median_ratio) + sale_price).apply(
+            lambda x: math.log2(x / 2)
+        ),
     )
 
     prb_model = sm.OLS(
@@ -144,8 +147,8 @@ def _calculate_prb(
 
 
 def prb(
-    estimate: Union[list[int], list[float], pd.Series],
-    sale_price: Union[list[int], list[float], pd.Series],
+    estimate: list[int] | list[float] | pd.Series,
+    sale_price: list[int] | list[float] | pd.Series,
 ) -> float:
     r"""
     PRB is an index of vertical equity that quantifies the
@@ -191,8 +194,8 @@ def prb(
 
 
 def _calculate_gini(
-    estimate: Union[list[int], list[float], pd.Series],
-    sale_price: Union[list[int], list[float], pd.Series],
+    estimate: list[int] | list[float] | pd.Series,
+    sale_price: list[int] | list[float] | pd.Series,
 ) -> tuple[float, float]:
     """
     Helper function to calculate the Gini coefficients of sales and estimated
@@ -242,8 +245,8 @@ def _calculate_gini(
 
 
 def mki(
-    estimate: Union[list[int], list[float], pd.Series],
-    sale_price: Union[list[int], list[float], pd.Series],
+    estimate: list[int] | list[float] | pd.Series,
+    sale_price: list[int] | list[float] | pd.Series,
 ) -> float:
     r"""
     The Modified Kakwani Index (MKI) is a Gini-based measure to test for
@@ -297,8 +300,8 @@ def mki(
 
 
 def ki(
-    estimate: Union[list[int], list[float], pd.Series],
-    sale_price: Union[list[int], list[float], pd.Series],
+    estimate: list[int] | list[float] | pd.Series,
+    sale_price: list[int] | list[float] | pd.Series,
 ) -> float:
     r"""
     The Kakwani Index (KI) is a Gini-based measure to test for

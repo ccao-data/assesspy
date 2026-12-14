@@ -1,8 +1,15 @@
 repos:
   - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.7.2
+    rev: v0.17.7
     hooks:
       - id: ruff
         args:
           - --fix
       - id: ruff-format
+  - repo: https://github.com/astral-sh/ty-pre-commit
+    rev: v1.4.0
+    hooks:
+      - id: ty
+        # Don't update lockfile or venv, and ensure all extra dependencies are
+        # installed in the pre-commit environment
+        args: [--isolated, --all-extras]

@@ -40,7 +40,7 @@ class TestCI:
         assert pt.approx(ci_u, rel=0.01) == expected[metric][alpha][1]
 
     def test_metric_ci_raises_on_bad_input(self, metric, bad_input):
-        with pt.raises(Exception):
+        with pt.raises(ValueError):
             getattr(ap, f"{metric}_ci")(*bad_input, nboot=200)
 
     def test_metric_ci_succeeds_on_good_input(self, metric, good_input):
@@ -50,5 +50,5 @@ class TestCI:
     @pt.mark.parametrize("metric", ["cod", "prd"])
     @pt.mark.parametrize("nboot", [0, -10])
     def test_metric_ci_raises_on_bad_nboot(self, metric, ccao_data, nboot):
-        with pt.raises(Exception):
+        with pt.raises(ValueError):
             getattr(ap, f"{metric}_ci")(*ccao_data, nboot=nboot)

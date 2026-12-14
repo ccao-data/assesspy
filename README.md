@@ -28,3 +28,12 @@ pip install assesspy
 
 Once it's installed, you can use it just like any other package. Simply
 call `import assesspy` at the beginning of your script.
+
+## Running tests
+
+Run the tests using
+[`uv`](https://docs.astral.sh/uv/getting-started/installation/):
+
+```bash
+uv run --extra dev pytest
+```

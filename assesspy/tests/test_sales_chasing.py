@@ -51,7 +51,7 @@ class TestSalesChasing:
         [10, pd.DataFrame([1, 2, 3]), [1] * 29 + ["1"], None],
     )
     def test_is_sales_chased_raises_on_bad_input(self, bad_input):
-        with pt.raises(Exception):
+        with pt.raises(ValueError):
             ap.is_sales_chased(bad_input)
 
     @pt.mark.parametrize(
@@ -64,31 +64,44 @@ class TestSalesChasing:
     def test_is_sales_chased_raises_on_invalid_values(
         self, input_data, distribution, method
     ):
-        with pt.raises(Exception):
+        with pt.raises(ValueError):
             ap.is_outlier(input_data(distribution), method)
 
     def test_is_sales_chased_raises_on_invalid_method(self, distribution):
-        with pt.raises(Exception):
+        with pt.raises(ValueError):
             ap.is_sales_chased(distribution, method="hug")
 
     def test_is_sales_chased_warns_on_small_sample(self):
         with pt.warns(UserWarning):
             ap.is_sales_chased(np.random.normal(size=29).tolist())
 
-    @pt.mark.parametrize(
-        "bounds",
-        [(0.0, 0.0), [0.5, 0.4], (2.0, 1.0), (2.0, "1.0"), None, "2.0"],
-    )
-    def test_is_sales_chased_raises_on_invalid_bounds(self, bounds):
-        with pt.raises(Exception):
+    @pt.mark.parametrize("bounds", [(0.0, 0.0), (2.0, 1.0)])
+    def test_is_sales_chased_raises_value_error_on_invalid_bounds(
+        self, bounds
+    ):
+        with pt.raises(ValueError):
+            ap.is_sales_chased(
+                np.random.normal(size=40).tolist(), bounds=bounds
+            )
+
+    @pt.mark.parametrize("bounds", [[0.5, 0.4], (2.0, "1.0"), None, "2.0"])
+    def test_is_sales_chased_raises_type_error_on_invalid_bounds(self, bounds):
+        with pt.raises(TypeError):
             ap.is_sales_chased(
                 np.random.normal(size=40).tolist(), bounds=bounds
             )
 
     @pt.mark.parametrize(
         "gap",
-        [0, 1, -1, 2, float("NaN"), float("Inf"), None],
+        [0, 1, -1, 2, float("NaN"), float("Inf")],
     )
-    def test_is_sales_chased_raises_on_invalid_gap(self, gap):
-        with pt.raises(Exception):
+    def test_is_sales_chased_raises_value_error_on_invalid_gap(self, gap):
+        with pt.raises(ValueError):
             ap.is_sales_chased(np.random.normal(size=40).tolist(), gap=gap)
+
+    def test_is_sales_chased_raises_type_error_on_none_gap(self):
+        with pt.raises(TypeError):
+            ap.is_sales_chased(
+                np.random.normal(size=40).tolist(),
+                gap=None,  # ty: ignore[invalid-argument-type]
+            )

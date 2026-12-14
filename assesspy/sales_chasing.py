@@ -1,5 +1,5 @@
 import warnings
-from typing import Union
+from typing import cast
 
 import numpy as np
 import pandas as pd
@@ -9,7 +9,7 @@ from .utils import check_inputs
 
 
 def _cdf_sales_chased(
-    x: Union[list[int], list[float], pd.Series],
+    x: list[int] | list[float] | pd.Series | np.ndarray,
     bounds: tuple[float, float] = (0.98, 1.02),
     gap: float = 0.05,
 ) -> bool:
@@ -26,7 +26,7 @@ def _cdf_sales_chased(
 
     # Check if the largest difference is greater than the threshold and make
     # sure it's within the specified boundaries
-    diff_loc = sorted_ratio.iloc[int(diffs.idxmax())]
+    diff_loc = sorted_ratio.iloc[cast("int", diffs.idxmax())]
     out = (diffs.max() > gap) & (
         (diff_loc > bounds[0]) & (diff_loc < bounds[1])
     )
@@ -35,7 +35,7 @@ def _cdf_sales_chased(
 
 
 def _dist_sales_chased(
-    x: Union[list[int], list[float], pd.Series],
+    x: list[int] | list[float] | pd.Series | np.ndarray,
     bounds: tuple[float, float] = (0.98, 1.02),
     gap: float = 0.05,
 ) -> bool:
@@ -44,9 +44,9 @@ def _dist_sales_chased(
 
     # Return the percentage of x within the specified range
     def pct_in_range(
-        x: Union[np.ndarray, pd.Series], min: float, max: float
+        x: np.ndarray | pd.Series, min: float, max: float
     ) -> float:
-        out = float(np.mean(((x >= min) & (x <= max))))
+        out = float(np.mean((x >= min) & (x <= max)))
         return out
 
     # Calculate the ideal normal distribution using observed values from input
@@ -61,7 +61,7 @@ def _dist_sales_chased(
 
 
 def is_sales_chased(
-    x: Union[list[int], list[float], pd.Series],
+    x: list[int] | list[float] | pd.Series | np.ndarray,
     method="both",
     bounds: tuple[float, float] = (0.98, 1.02),
     gap: float = 0.05,

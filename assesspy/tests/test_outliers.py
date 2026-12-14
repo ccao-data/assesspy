@@ -28,7 +28,7 @@ class TestOutliers:
         return request.param
 
     def test_is_outlier_output_is_boolean_array(self, distribution, method):
-        dist_name, dist_data = distribution
+        _, dist_data = distribution
         with warnings.catch_warnings():
             warnings.simplefilter("ignore")
             assert isinstance(ap.is_outlier(dist_data, method), pd.Series)
@@ -63,7 +63,7 @@ class TestOutliers:
         ],
     )
     def test_is_outlier_raises_on_bad_input(self, bad_input):
-        with pt.raises(Exception):
+        with pt.raises(ValueError):
             ap.is_outlier(bad_input)
 
     @pt.mark.parametrize(
@@ -76,8 +76,8 @@ class TestOutliers:
     def test_is_outlier_raises_on_invalid_values(
         self, input_data, distribution, method
     ):
-        with pt.raises(Exception):
-            dist_name, dist_data = distribution
+        with pt.raises(ValueError):
+            _, dist_data = distribution
             ap.is_outlier(input_data(dist_data), method)
 
     def test_is_outlier_warns_on_narrow_distribution(self, distribution):

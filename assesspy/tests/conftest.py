@@ -12,7 +12,6 @@ FIXTURE_DIR = pathlib.Path(__file__).parent / "fixtures"
 @pt.fixture(autouse=True, scope="function")
 def set_seed() -> None:
     np.random.seed(42)
-    return None
 
 
 @pt.fixture(scope="session")
