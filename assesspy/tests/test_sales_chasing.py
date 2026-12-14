@@ -101,4 +101,7 @@ class TestSalesChasing:
 
     def test_is_sales_chased_raises_type_error_on_none_gap(self):
         with pt.raises(TypeError):
-            ap.is_sales_chased(np.random.normal(size=40).tolist(), gap=None)
+            ap.is_sales_chased(
+                np.random.normal(size=40).tolist(),
+                gap=None,  # ty: ignore[invalid-argument-type]
+            )
