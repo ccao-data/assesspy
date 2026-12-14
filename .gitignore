@@ -27,3 +27,6 @@ _build/
 
 # Local virtualenv directory
 venv/
+
+# Local uv lockfile
+uv.lock

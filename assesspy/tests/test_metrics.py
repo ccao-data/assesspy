@@ -1,3 +1,5 @@
+import math
+
 import pytest as pt
 
 import assesspy as ap
@@ -28,7 +30,7 @@ class TestMetrics:
         self, metric, iaao_data_name, iaao_data
     ):
         if metric in ["mki", "ki"]:
-            return None
+            return
         else:
             result = getattr(ap, metric)(*iaao_data)
             expected = {
@@ -81,17 +83,17 @@ class TestMetrics:
         assert type(metric_val) is float
 
     def test_metric_raises_on_bad_input(self, metric, bad_input):
-        with pt.raises(Exception):
+        with pt.raises(ValueError):
             getattr(ap, metric)(*bad_input)
 
     def test_metric_succeeds_on_good_input(self, metric, good_input):
         result = getattr(ap, metric)(*good_input)
         assert type(result) is float
-        assert result != float("NaN")
+        assert not math.isnan(result)
 
     def test_metric_met_function_thresholds(self, metric, metric_val):
         if metric == "ki":
-            return None
+            return
         expected = {
             "cod": False,
             "prd": False,

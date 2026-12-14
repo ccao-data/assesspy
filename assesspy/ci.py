@@ -1,5 +1,3 @@
-from typing import Union
-
 import pandas as pd
 
 from .metrics import _calculate_prb, cod, prd
@@ -8,8 +6,8 @@ from .utils import check_inputs
 
 def boot_ci(
     fun,
-    estimate: Union[list[int], list[float], pd.Series],
-    sale_price: Union[list[int], list[float], pd.Series],
+    estimate: list[int] | list[float] | pd.Series,
+    sale_price: list[int] | list[float] | pd.Series,
     nboot: int = 1000,
     alpha: float = 0.05,
 ) -> tuple[float, float]:
@@ -76,8 +74,8 @@ def boot_ci(
 
 
 def cod_ci(
-    estimate: Union[list[int], list[float], pd.Series],
-    sale_price: Union[list[int], list[float], pd.Series],
+    estimate: list[int] | list[float] | pd.Series,
+    sale_price: list[int] | list[float] | pd.Series,
     nboot: int = 1000,
     alpha: float = 0.05,
 ) -> tuple[float, float]:
@@ -93,8 +91,8 @@ def cod_ci(
 
 
 def prd_ci(
-    estimate: Union[list[int], list[float], pd.Series],
-    sale_price: Union[list[int], list[float], pd.Series],
+    estimate: list[int] | list[float] | pd.Series,
+    sale_price: list[int] | list[float] | pd.Series,
     nboot: int = 1000,
     alpha: float = 0.05,
 ) -> tuple[float, float]:
@@ -110,8 +108,8 @@ def prd_ci(
 
 
 def prb_ci(
-    estimate: Union[list[int], list[float], pd.Series],
-    sale_price: Union[list[int], list[float], pd.Series],
+    estimate: list[int] | list[float] | pd.Series,
+    sale_price: list[int] | list[float] | pd.Series,
     nboot: int = 1000,
     alpha: float = 0.05,
 ) -> tuple[float, float]:
