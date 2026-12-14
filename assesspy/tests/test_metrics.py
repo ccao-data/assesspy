@@ -79,6 +79,13 @@ class TestMetrics:
                 f"{ref_val} vs {val}"
             )
 
+    @pt.mark.parametrize(
+        "ratio, expected",
+        [(0.9, False), (0.91, True), (1.0, True), (1.1, True), (1.11, False)],
+    )
+    def test_med_ratio_met_boundaries(self, ratio, expected):
+        assert ap.med_ratio_met(ratio) == expected
+
     def test_metric_has_numeric_output(self, metric_val):
         assert type(metric_val) is float
 

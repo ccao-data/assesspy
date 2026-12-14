@@ -60,7 +60,7 @@ include-package-data = true
 
 [tool.pytest.ini_options]
 minversion = "7.0.0"
-addopts = "-v --cache-clear -rf --cov=assesspy --cov-report=term --cov-report=html --maxfail=10"
+addopts = "-v --cache-clear -rf --maxfail=10"
 console_output_style = "count"
 python_classes = "Test"
 python_files = "test_*.py"
@@ -85,7 +85,7 @@ python =
 
 [testenv]
 extras = dev
-commands = pytest
+commands = pytest --cov=assesspy --cov-report=term-missing --cov-fail-under=100
 passenv =
     UV_CACHE_DIR
     PYTHONUNBUFFERED
