@@ -1,4 +1,5 @@
 import math
+from typing import cast
 
 import pandas as pd
 import statsmodels.api as sm
@@ -131,8 +132,11 @@ def _calculate_prb(
     median_ratio: float = ratio.median()
 
     lhs: pd.Series = (ratio - median_ratio) / median_ratio
-    rhs: pd.Series = ((estimate / median_ratio) + sale_price).apply(
-        lambda x: math.log2(x / 2)
+    rhs = cast(
+        "pd.Series",
+        ((estimate / median_ratio) + sale_price).apply(
+            lambda x: math.log2(x / 2)
+        ),
     )
 
     prb_model = sm.OLS(
