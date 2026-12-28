@@ -24,7 +24,7 @@ def cod(
     for COD depending on property class. See `IAAO Standard on Ratio Studies`_
     Section 9.1, Table 1.3 for a full list of standard COD ranges.
 
-    .. _IAAO Standard on Ratio Studies: https://www.iaao.org/media/standards/Standard_on_Ratio_Studies.pdf
+    .. _IAAO Standard on Ratio Studies: https://www.iaao.org/wp-content/uploads/Standard_on_Ratio_Studies.pdf
 
     .. note::
         The IAAO recommends trimming outlier ratios before calculating COD,
@@ -81,7 +81,7 @@ def prd(
     0.98 and 1.03, as defined in the `IAAO Standard on Ratio Studies`_
     Section 9.2.7. Higher PRD values indicate regressivity in assessment.
 
-    .. _IAAO Standard on Ratio Studies: https://www.iaao.org/media/standards/Standard_on_Ratio_Studies.pdf
+    .. _IAAO Standard on Ratio Studies: https://www.iaao.org/wp-content/uploads/Standard_on_Ratio_Studies.pdf
 
     .. note::
        The IAAO recommends trimming outlier ratios before calculating PRD,
@@ -161,7 +161,7 @@ def prb(
     Section 9.2.7. Higher PRB values indicate progressivity in assessment,
     while negative values indicate regressivity.
 
-    .. _IAAO Standard on Ratio Studies: https://www.iaao.org/media/standards/Standard_on_Ratio_Studies.pdf
+    .. _IAAO Standard on Ratio Studies: https://www.iaao.org/wp-content/uploads/Standard_on_Ratio_Studies.pdf
 
     .. note: PRB is significantly less sensitive to outliers than PRD or COD.
 
@@ -223,11 +223,13 @@ def _calculate_gini(
     # any ties. This produces "worst case" MKI/KI statistics, but ensures those
     # statistics are deterministic. See this issue for more discussion:
     # https://github.com/ccao-data/assesspy/issues/33#issuecomment-3180632954
-    df = df.sort_values(
+    df.sort_values(
         by=["sale_price", "estimate"],
         ascending=[True, False],
         kind="mergesort",
-    ).reset_index(drop=True)
+        inplace=True,
+    )
+    df.reset_index(drop=True, inplace=True)
     a_sorted, sp_sorted = df["estimate"], df["sale_price"]
     n: int = a_sorted.size
 
