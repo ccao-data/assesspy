@@ -55,6 +55,7 @@ class TestCI:
     def test_metric_ci_succeeds_on_good_input(self, metric, good_input):
         result = getattr(ap, f"{metric}_ci")(*good_input, nboot=200)
         assert isinstance(result, tuple)
+        assert not any(math.isnan(x) for x in result)
 
     @pt.mark.parametrize("metric", ["cod", "prd"])
     @pt.mark.parametrize("nboot", [0, -10])

@@ -96,8 +96,9 @@ def bad_input(request) -> tuple:
 @pt.fixture(
     scope="session",
     params=[
-        ([1e10, 2e10, 3e10], [1e10, 2e10, 3e10]),
-        ([1, 2.0, 3], [1.0, 2, 3.0]),
+        # Repeat values since VEI requires at least 20 observations
+        ([1e10, 2e10, 3e10] * 10, [1e10, 2e10, 3e10] * 10),
+        ([1, 2.0, 3] * 10, [1.0, 2, 3.0] * 10),
         (ap.ccao_sample()["estimate"], ap.ccao_sample()["sale_price"]),
         (
             ap.ccao_sample()["estimate"].set_axis(
