@@ -49,6 +49,14 @@ def iaao_data(iaao_data_name) -> tuple:
     return sample.estimate, sample.sale_price
 
 
+# Example VEI data from Table 10.1 of the 2026 IAAO Standard on Ratio Studies.
+# Expected values come from Appendix E.6
+@pt.fixture(scope="session")
+def iaao_vei_data() -> tuple:
+    sample = pd.read_csv(FIXTURE_DIR / "iaao_table_10_1.csv")
+    return sample.estimate, sample.sale_price
+
+
 @pt.fixture(
     scope="session",
     params=[
@@ -88,8 +96,9 @@ def bad_input(request) -> tuple:
 @pt.fixture(
     scope="session",
     params=[
-        ([1e10, 2e10, 3e10], [1e10, 2e10, 3e10]),
-        ([1, 2.0, 3], [1.0, 2, 3.0]),
+        # Repeat values since VEI requires at least 20 observations
+        ([1e10, 2e10, 3e10] * 10, [1e10, 2e10, 3e10] * 10),
+        ([1, 2.0, 3] * 10, [1.0, 2, 3.0] * 10),
         (ap.ccao_sample()["estimate"], ap.ccao_sample()["sale_price"]),
         (
             ap.ccao_sample()["estimate"].set_axis(

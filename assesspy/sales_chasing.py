@@ -87,7 +87,7 @@ def is_sales_chased(
     ratios that are sales chased may be more "bunched up" in the center
     of the distribution.
 
-    .. _IAAO Standard on Ratio Studies: https://www.iaao.org/media/standards/Standard_on_Ratio_Studies.pdf
+    .. _IAAO Standard on Ratio Studies: https://www.iaao.org/wp-content/uploads/Standard_on_Ratio_Studies.pdf
 
     :param x:
         A list or ``pd.Series`` of numeric values. Must be longer than 2

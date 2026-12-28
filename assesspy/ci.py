@@ -2,7 +2,7 @@ from typing import Union
 
 import pandas as pd
 
-from .metrics import _calculate_prb, cod, prd
+from .metrics import _calculate_prb, _calculate_vei, cod, prd
 from .utils import check_inputs
 
 
@@ -127,3 +127,22 @@ def prb_ci(
     prb_ci = prb_model.conf_int(alpha=alpha)[1].tolist()
 
     return prb_ci[0], prb_ci[1]
+
+
+def vei_ci(
+    estimate: Union[list[int], list[float], pd.Series],
+    sale_price: Union[list[int], list[float], pd.Series],
+    nboot: int = 1000,
+    alpha: float = 0.10,
+) -> tuple[float, float]:
+    """
+    Calculate the closed-form confidence interval for VEI. Like PRB, this does
+    not use bootstrapping, so ``nboot`` is ignored. The default ``alpha`` of
+    ``0.10`` returns the 90% confidence interval, as recommended by the IAAO.
+
+    See also:
+        :func:`boot_ci`
+    """
+    _, vei_ci, _ = _calculate_vei(estimate, sale_price, alpha=alpha)
+
+    return vei_ci

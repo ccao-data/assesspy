@@ -64,6 +64,18 @@ divided by the ordered distribution of sale prices.
 :doc:`mki_met() <mki>`
 
 
+Vertical Equity Indicator (VEI)
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+VEI is the IAAO's primary measure of vertical equity. It compares the median
+ratio of the lowest-value quantile group to the median ratio of the
+highest-value quantile group, as a percentage of the overall median ratio.
+
+:doc:`vei() <vei>` |nbsp|
+:doc:`vei_ci() <vei>` |nbsp|
+:doc:`vei_met() <vei>`
+
+
 Other functions
 ^^^^^^^^^^^^^^^
 
