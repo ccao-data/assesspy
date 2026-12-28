@@ -223,13 +223,11 @@ def _calculate_gini(
     # any ties. This produces "worst case" MKI/KI statistics, but ensures those
     # statistics are deterministic. See this issue for more discussion:
     # https://github.com/ccao-data/assesspy/issues/33#issuecomment-3180632954
-    df.sort_values(
+    df = df.sort_values(
         by=["sale_price", "estimate"],
         ascending=[True, False],
         kind="mergesort",
-        inplace=True,
-    )
-    df.reset_index(drop=True, inplace=True)
+    ).reset_index(drop=True)
     a_sorted, sp_sorted = df["estimate"], df["sale_price"]
     n: int = a_sorted.size
 
